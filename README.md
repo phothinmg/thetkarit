@@ -202,6 +202,60 @@ The main modules under `/src` are organized as follows:
 - `src/timezones/`: supported IANA time zones, offsets, and metadata.
 - `src/calendar/ui/`: small helpers for calendar-oriented UI rendering.
 
+---
+
+## C++ API
+
+The C++ API is provided as headers under [`thetkarit/`](./thetkarit/). Include the umbrella header and compile with C++17 or later:
+
+```cpp
+#include "thetkarit/bcal.hpp"
+
+#include <iostream>
+
+int main()
+{
+    const bcal::Dv day = bcal::day_v(2025, 2, 12);
+
+    std::cout << "Burmese year: " << day.bcal_info.burmese_year_str << '\n';
+    std::cout << "Burmese month: " << day.bcal_info.burmese_month_str << '\n';
+    std::cout << "Moon phase: " << day.bcal_info.moon_phases_str << '\n';
+    std::cout << "Public holidays: ";
+    for (const auto &holiday : day.bcal_info.public_holiday)
+    {
+        std::cout << holiday << ' ';
+    }
+    std::cout << '\n';
+}
+```
+
+Save this as `example.cpp` in the repository root and build it with:
+
+```bash
+g++ -std=c++17 -I. example.cpp -o example
+./example
+```
+
+### Calendar views
+
+- `bcal::year_v(year?, lang?)` returns a `bcal::Yv` containing month and date views. With no year, it uses the current local year.
+- `bcal::month_v(year, month)` returns a `bcal::Mv`.
+- `bcal::day_v(year, month, day)` returns a `bcal::Dv`.
+- `bcal::bcalInfo(year, month, day, lang?)` returns Burmese calendar details for a Gregorian date.
+
+The `lang` argument accepts `bcal::English` or `bcal::Burmese` and defaults to English. Month numbers are 1-based (`1 = January`, `12 = December`). `bcal::day_v` and `bcal::month_v` currently use English strings; use `bcal::bcalInfo` or `bcal::year_v` to request Burmese strings.
+
+`bcal::Dv` includes the Julian Day Number, Gregorian date and weekday strings, and a `bcal_info` member. That member provides Burmese and Sasana year values, Burmese month and moon phase, fortnight/day values, astrology details, and public holidays.
+
+### Date conversion and Thingyan
+
+The umbrella header also exposes these helpers:
+
+- `bcal::dt2jd(year, month, day, hour?, minute?, seconds?, tz_offset?)` converts a date/time to Julian Date and Julian Day Number. The optional time-zone offset is in hours.
+- `bcal::jd2dt(jd, tz_offset?)` converts a Julian Date to date/time fields.
+- `bcal::cal_convert(calendar, year, month, day)` converts between calendar systems using `bcal::gregorian` or `bcal::julian`.
+- `bcal::tg_time(burmese_year)` returns Thingyan event times as Julian-day values. It throws `std::invalid_argument` for Burmese years before 1100 ME.
+
 ## Resources
 
 ### Burmese Calendar
