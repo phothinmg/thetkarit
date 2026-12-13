@@ -25,11 +25,11 @@ done
 # Get commit message
 read -p "Enter commit message: " message
 # Run linter
-# npm run lint
+npm run lint
 # Run formatter
-# npm run fmt
+npm run fmt
 # Generate coverage report
-# npm run coverage
+npm run coverage
 # Get full commit message pattern
 # <Type>: <message>
 commit_message="$TYPE : $message"
