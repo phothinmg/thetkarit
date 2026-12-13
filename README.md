@@ -36,10 +36,10 @@ npm install thetkarit
 import thetkarit from "thetkarit";
 
 const day = thetkarit.calendar.dayView({
-  year: 2025,
-  month: 2,
-  day: 12,
-  lang: "English",
+	year: 2025,
+	month: 2,
+	day: 12,
+	lang: "English",
 });
 
 console.log("Sasana Year:", day.burmese_cal.sasana_year.id);
@@ -57,10 +57,10 @@ console.log("Public Holidays:", day.burmese_cal.public_holiday.join(", "));
 import thetkarit from "thetkarit";
 
 const day = thetkarit.calendar.dayView({
-  year: 2025,
-  month: 2,
-  day: 12,
-  lang: "English",
+	year: 2025,
+	month: 2,
+	day: 12,
+	lang: "English",
 });
 
 console.log("Sasana Year:", day.burmese_cal.sasana_year.id);
@@ -78,10 +78,10 @@ console.log("Public Holidays:", day.burmese_cal.public_holiday.join(", "));
 const thetkarit = require("thetkarit");
 
 const day = thetkarit.calendar.dayView({
-  year: 2025,
-  month: 2,
-  day: 12,
-  lang: "English",
+	year: 2025,
+	month: 2,
+	day: 12,
+	lang: "English",
 });
 
 console.log("Sasana Year:", day.burmese_cal.sasana_year.id);
@@ -117,18 +117,18 @@ It also re-exports the main TypeScript types for calendar views, time zones, moo
 import thetkarit from "thetkarit";
 
 const month = thetkarit.calendar.monthView({
-  year: 2025,
-  month: 4,
-  lang: "English",
+	year: 2025,
+	month: 4,
+	lang: "English",
 });
 
 const thingyan = thetkarit.calendar.thingyan(2025);
 const julian = thetkarit.calendar.datetimeToJd({
-  year: 2025,
-  month: 4,
-  day: 17,
-  hour: 12,
-  tz: "Asia/Yangon",
+	year: 2025,
+	month: 4,
+	day: 17,
+	hour: 12,
+	tz: "Asia/Yangon",
 });
 
 console.log(month.month.long);
@@ -177,10 +177,10 @@ Note: the moon helpers use zero-based month values where `0 = January` and `11 =
 import thetkarit from "thetkarit";
 
 const sun = thetkarit.sunTimes({
-  latitude: 16.8661,
-  longitude: 96.1951,
-  date: new Date("2025-02-12T00:00:00Z"),
-  timezone: "Asia/Yangon",
+	latitude: 16.8661,
+	longitude: 96.1951,
+	date: new Date("2025-02-12T00:00:00Z"),
+	timezone: "Asia/Yangon",
 });
 
 const offset = thetkarit.zoneOffset("Asia/Yangon");
